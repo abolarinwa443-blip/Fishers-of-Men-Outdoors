@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishers of Men Outdoors — Faith. Family. Fishing.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --river:    #1C2B1E;
+    --deep:     #243026;
+    --pine:     #2E4232;
+    --moss:     #4A6350;
+    --sage:     #7A9B7F;
+    --fog:      #B8CBB5;
+    --canvas:   #F2EBD9;
+    --parchment:#E8DFCA;
+    --warm:     #F7F2E8;
+    --copper:   #B87333;
+    --copper-lt:#D4924F;
+    --gold:     #C8A96A;
+    --gold-lt:  #E0C88A;
+    --rust:     #8B3A2A;
+    --cream:    #FAF7F0;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans:  'Source Sans 3', sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--river);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT ── */
+  .announce {
+    background: var(--river);
+    color: var(--gold-lt);
+    text-align: center;
+    padding: 10px 20px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(250,247,240,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(28,43,30,0.1);
+    padding: 0 60px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .nav-logo-main {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--river);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .nav-logo-sub {
+    font-family: var(--font-sans);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(28,43,30,0.6);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--copper); }
+
+  .nav-right { display:flex; align-items:center; gap:16px; }
+
+  .nav-cart {
+    background: var(--river);
+    color: var(--canvas);
+    border: none;
+    padding: 10px 22px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: var(--pine); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span { width:22px; height:1.5px; background:var(--river); display:block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 96vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.52) saturate(0.85);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(28,43,30,0.92) 0%, rgba(28,43,30,0.4) 50%, rgba(28,43,30,0.15) 100%),
+      linear-gradient(to right, rgba(28,43,30,0.7) 0%, transparent 55%);
+    z-index: 1;
+  }
+
+  /* Subtle grain texture */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 80px 90px;
+    max-width: 820px;
+  }
+
+  .hero-scripture {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-style: italic;
+    color: rgba(200,169,106,0.85);
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-scripture::before {
+    content: '✦';
+    font-style: normal;
+    color: var(--gold);
+    font-size: 0.65rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 7.5vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--canvas);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-tagline span { opacity: 0.45; }
+
+  .hero-sub {
+    font-size: 0.98rem;
+    color: rgba(242,235,217,0.65);
+    max-width: 440px;
+    line-height: 1.85;
+    margin-bottom: 42px;
+    font-weight: 300;
+  }
+
+  .hero-ctas { display:flex; gap:14px; flex-wrap:wrap; }
+
+  .btn-primary {
+    background: var(--copper);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 15px 34px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: inline-block;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .btn-primary:hover { background: var(--copper-lt); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--canvas);
+    text-decoration: none;
+    padding: 14px 32px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 1px solid rgba(242,235,217,0.3);
+    display: inline-block;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── TRUST BAR ── */
+  .trust {
+    background: var(--pine);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(184,203,181,0.7);
+  }
+  .trust-icon { color: var(--gold); font-size: 0.85rem; }
+
+  /* ── SECTION UTILS ── */
+  .sec-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--copper);
+  }
+
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 700;
+    color: var(--river);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .sec-title em { font-style: italic; color: var(--copper); }
+
+  /* ── COLLECTIONS STRIP ── */
+  .collections {
+    padding: 80px;
+    background: var(--parchment);
+    border-top: 1px solid rgba(28,43,30,0.08);
+    border-bottom: 1px solid rgba(28,43,30,0.08);
+  }
+
+  .coll-inner { max-width: 1400px; margin: 0 auto; }
+
+  .coll-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .coll-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .coll-card {
+    background: var(--cream);
+    border: 1px solid rgba(28,43,30,0.1);
+    padding: 44px 36px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .coll-card:hover {
+    border-color: var(--copper);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(28,43,30,0.08);
+  }
+
+  /* Copper corner accent */
+  .coll-card::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px;
+    width: 20px; height: 20px;
+    border-top: 1px solid var(--copper);
+    border-left: 1px solid var(--copper);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .coll-card:hover::before { opacity: 1; }
+
+  .coll-icon { font-size: 2.4rem; margin-bottom: 18px; display: block; }
+
+  .coll-name {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--river);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .coll-desc {
+    font-size: 0.82rem;
+    color: rgba(28,43,30,0.55);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .coll-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .coll-link:hover { color: var(--copper-lt); }
+
+  /* ── FEATURED PRODUCT ── */
+  .featured {
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .feat-img-wrap {
+    position: relative;
+  }
+
+  .feat-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.92) saturate(0.95);
+  }
+
+  .feat-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: -12px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--copper);
+    border-left: 2px solid var(--copper);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .feat-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Matthew badge */
+  .feat-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(28,43,30,0.88);
+    backdrop-filter: blur(4px);
+    border-left: 2px solid var(--gold);
+    padding: 12px 18px;
+    z-index: 2;
+  }
+  .feat-badge-label {
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .feat-badge-text {
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    color: var(--canvas);
+    font-style: italic;
+  }
+
+  .feat-info { display:flex; flex-direction:column; gap:20px; }
+
+  .feat-sub-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(184,115,51,0.08);
+    border: 1px solid rgba(184,115,51,0.2);
+    color: var(--copper);
+    padding: 5px 14px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+
+  .feat-name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--river);
+    line-height: 1.1;
+    font-style: italic;
+  }
+
+  .feat-price {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--copper);
+  }
+
+  .feat-desc {
+    font-size: 0.9rem;
+    color: rgba(28,43,30,0.6);
+    line-height: 1.9;
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+    font-weight: 300;
+  }
+
+  .feat-bullets {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .feat-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(28,43,30,0.6);
+    letter-spacing: 0.04em;
+  }
+  .feat-bullets li::before {
+    content: '—';
+    color: var(--copper);
+    font-size: 0.65rem;
+  }
+
+  .atc-btn {
+    background: var(--river);
+    color: var(--canvas);
+    border: none;
+    padding: 17px 40px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    width: fit-content;
+  }
+  .atc-btn:hover { background: var(--copper); transform: translateY(-2px); }
+
+  /* ── PRODUCT GRID ── */
+  .products {
+    padding: 80px;
+    background: var(--parchment);
+    border-top: 1px solid rgba(28,43,30,0.08);
+  }
+
+  .prod-inner { max-width: 1400px; margin: 0 auto; }
+
+  .prod-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .prod-card { cursor:pointer; }
+
+  .prod-img-wrap {
+    overflow: hidden;
+    background: var(--canvas);
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .prod-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.92) saturate(0.9);
+    transition: transform 0.5s ease, filter 0.4s;
+  }
+  .prod-card:hover .prod-img { transform: scale(1.05); filter: brightness(1) saturate(1); }
+
+  .prod-name {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--river);
+    font-style: italic;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .prod-price {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--copper);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .prod-btn {
+    background: transparent;
+    border: 1px solid rgba(28,43,30,0.2);
+    color: var(--river);
+    padding: 8px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.22s;
+    width: 100%;
+  }
+  .prod-btn:hover { background: var(--river); color: var(--canvas); border-color: var(--river); }
+
+  /* ── MISSION SECTION ── */
+  .mission {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 65vh;
+  }
+
+  .mission-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .mission-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.7) saturate(0.8);
+  }
+  .mission-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--river) 100%);
+    pointer-events: none;
+  }
+
+  .mission-content {
+    background: var(--river);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+    position: relative;
+  }
+
+  .mission-content::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 60px; bottom: 60px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+
+  .mission-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mission-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .mission-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--canvas);
+    line-height: 1.1;
+    margin-bottom: 22px;
+    font-style: italic;
+  }
+
+  .mission-verse {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--gold-lt);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    border-left: 2px solid var(--copper);
+    padding-left: 16px;
+  }
+
+  .mission-body {
+    font-size: 0.88rem;
+    color: rgba(242,235,217,0.55);
+    line-height: 1.9;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .mission-footer {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-style: italic;
+    color: rgba(200,169,106,0.6);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi {
+    padding: 100px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .testi-header { text-align: center; margin-bottom: 52px; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--parchment);
+    border: 1px solid rgba(28,43,30,0.08);
+    padding: 36px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(184,115,51,0.25); }
+
+  .testi-card::before {
+    content: '"';
+    font-family: var(--font-serif);
+    font-size: 7rem;
+    color: rgba(184,115,51,0.08);
+    position: absolute;
+    top: 8px; right: 20px;
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .testi-stars {
+    color: var(--copper);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+
+  .testi-text {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    color: rgba(28,43,30,0.7);
+    line-height: 1.85;
+    margin-bottom: 20px;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .testi-author {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--copper);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--deep);
+    padding: 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: 'FOM';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-serif);
+    font-size: 22vw;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(200,169,106,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .nl-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--canvas);
+    margin-bottom: 10px;
+  }
+  .nl-title em { color: var(--gold-lt); }
+
+  .nl-sub {
+    font-size: 0.85rem;
+    color: rgba(242,235,217,0.45);
+    margin-bottom: 36px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nl-form {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    max-width: 420px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nl-input {
+    flex: 1;
+    background: rgba(242,235,217,0.07);
+    border: 1px solid rgba(200,169,106,0.18);
+    border-right: none;
+    color: var(--canvas);
+    padding: 14px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    outline: none;
+    font-weight: 300;
+    transition: border-color 0.2s;
+  }
+  .nl-input::placeholder { color: rgba(242,235,217,0.28); }
+  .nl-input:focus { border-color: rgba(200,169,106,0.45); }
+
+  .nl-btn {
+    background: var(--copper);
+    color: var(--cream);
+    border: 1px solid var(--copper);
+    padding: 14px 24px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nl-btn:hover { background: var(--copper-lt); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--river);
+    border-top: 1px solid rgba(200,169,106,0.1);
+    padding: 72px 80px 44px;
+  }
+
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 52px;
+  }
+
+  .footer-brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--canvas);
+    margin-bottom: 6px;
+  }
+  .footer-brand-tagline {
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .footer-desc {
+    font-size: 0.8rem;
+    color: rgba(242,235,217,0.3);
+    line-height: 1.85;
+    max-width: 250px;
+    font-weight: 300;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .footer-links a {
+    color: rgba(242,235,217,0.3);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--gold-lt); }
+
+  .footer-verse {
+    max-width: 1400px;
+    margin: 0 auto 24px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    font-style: italic;
+    color: rgba(200,169,106,0.35);
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(242,235,217,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    color: rgba(242,235,217,0.2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .footer-bottom a { color: rgba(242,235,217,0.22); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--gold); }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.12s; }
+  .d2 { transition-delay: 0.24s; }
+  .d3 { transition-delay: 0.36s; }
+  .d4 { transition-delay: 0.48s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .featured { grid-template-columns: 1fr; padding: 60px 40px; }
+    .mission { grid-template-columns: 1fr; }
+    .mission-img { height: 55vw; }
+    .mission-content { padding: 60px 40px; }
+    .coll-grid { grid-template-columns: 1fr; gap: 12px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 0 24px 60px; }
+    .trust { padding: 20px 24px; gap: 24px; }
+    .collections { padding: 60px 24px; }
+    .coll-grid { grid-template-columns: 1fr; }
+    .featured { padding: 60px 24px; }
+    .products { padding: 60px 24px; }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .mission-content { padding: 48px 24px; }
+    .testi { padding: 60px 24px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .newsletter { padding: 60px 24px; }
+    .nl-form { flex-direction: column; }
+    .nl-input { border-right: 1px solid rgba(200,169,106,0.18); }
+    footer { padding: 52px 24px 32px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .prod-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; align-items: flex-start; }
+    .feat-bullets { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">✦ Free Shipping on Orders Over $50 · Faith. Family. Fishing. ✦</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-main">Fishers of Men Outdoors</div>
+    <div class="nav-logo-sub">Matthew 4:19</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Catalog</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="nav-cart">Cart (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img"
+    src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/045A0244-Edit.jpg?v=1774245271&w=1600&output=jpg"
+    alt="Fishers of Men Outdoors"
+    onerror="this.src='https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/045A0031.jpg?v=1774245485&w=1600&output=jpg'">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-scripture reveal">"Come, follow me," Jesus said, "and I will send you out to fish for people." — Matthew 4:19</p>
+    <h1 class="hero-title reveal d1">Fishers<br>of Men</h1>
+    <p class="hero-tagline reveal d2">Faith <span>·</span> Family <span>·</span> Fishing</p>
+    <p class="hero-sub reveal d3">
+      More than apparel — it's a purpose. Inspired by scripture, built for the outdoors, worn by those who live with intention.
+    </p>
+    <div class="hero-ctas reveal d4">
+      <a href="#" class="btn-primary">Shop the Collection</a>
+      <a href="#" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item"><span class="trust-icon">🙏</span> Faith-Inspired Designs</div>
+  <div class="trust-item"><span class="trust-icon">🎣</span> Built for the Outdoors</div>
+  <div class="trust-item"><span class="trust-icon">👨‍👩‍👧</span> Family Business</div>
+  <div class="trust-item"><span class="trust-icon">📦</span> Free Shipping $50+</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> 40 Products In Stock</div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections">
+  <div class="coll-inner">
+    <div class="coll-header">
+      <div class="sec-eyebrow" style="justify-content:center;">Shop by Collection</div>
+      <h2 class="sec-title reveal" style="text-align:center;">Three Lines. <em>One Mission.</em></h2>
+    </div>
+    <div class="coll-grid">
+      <div class="coll-card reveal">
+        <span class="coll-icon">🎣</span>
+        <div class="coll-name">The Classics Lineup</div>
+        <p class="coll-desc">The foundational Fishers of Men collection — faith-forward fishing tees, performance shirts, and devotional apparel for every angler.</p>
+        <a href="#" class="coll-link">Shop Classics →</a>
+      </div>
+      <div class="coll-card reveal d1">
+        <span class="coll-icon">🐑</span>
+        <div class="coll-name">BlackSheep Label</div>
+        <p class="coll-desc">For those who were lost and found. Bold scripture-driven pieces — Strayed. Sought. Saved. He Left the 99. Struggle. Stand. Endure.</p>
+        <a href="#" class="coll-link">Shop BlackSheep →</a>
+      </div>
+      <div class="coll-card reveal d2">
+        <span class="coll-icon">🪝</span>
+        <div class="coll-name">FOM Hook Series</div>
+        <p class="coll-desc">Premium performance gear — UPF long sleeves, trucker hats, tumblers, duffel bags, and accessories built for days on the water.</p>
+        <a href="#" class="coll-link">Shop Hook Series →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCT -->
+<section class="featured">
+  <div class="feat-img-wrap reveal">
+    <img class="feat-img"
+      src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260328023713-1f12a4f0-721e-69c2-9670-6aba11b232e6.png?v=1774665595&w=800&output=jpg"
+      alt="Classic Fishers of Men Performance Fishing Shirt">
+    <div class="feat-badge">
+      <div class="feat-badge-label">Bestseller</div>
+      <div class="feat-badge-text">Classic Collection</div>
+    </div>
+  </div>
+
+  <div class="feat-info">
+    <div>
+      <div class="sec-eyebrow">Featured</div>
+      <div class="feat-sub-label">✦ The Classics Lineup</div>
+    </div>
+    <h2 class="feat-name reveal">Classic Fishers of Men<br>Performance Fishing Shirt</h2>
+    <div class="feat-price reveal d1">$25.00</div>
+    <p class="feat-desc reveal d2">
+      Our flagship performance shirt — moisture-wicking, lightweight, and built with the emblem of purpose. Wear your faith on the water.
+    </p>
+    <ul class="feat-bullets reveal d3">
+      <li>Performance Fabric</li>
+      <li>Moisture Wicking</li>
+      <li>Multiple Colors</li>
+      <li>True-to-Size Fit</li>
+    </ul>
+    <button class="atc-btn reveal d4" onclick="this.textContent='✓ Added to Cart'; this.style.background='var(--pine)'; setTimeout(()=>{this.textContent='Add to Cart — $25.00'; this.style.background='';}, 2000)">
+      Add to Cart — $25.00
+    </button>
+  </div>
+</section>
+
+<!-- PRODUCT GRID -->
+<section class="products">
+  <div class="prod-inner">
+    <div class="prod-header">
+      <div>
+        <div class="sec-eyebrow">Full Catalog</div>
+        <h2 class="sec-title reveal">Shop <em>All Products</em></h2>
+      </div>
+      <a href="#" class="btn-ghost reveal" style="font-size:0.68rem; padding:10px 22px; color:var(--river); border-color:rgba(28,43,30,0.2);">See All 40 →</a>
+    </div>
+    <div class="prod-grid">
+
+      <!-- The Classic -->
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260325224053-1f1289ba-e5be-695a-973a-e6a3661e35a0.png?v=1774478661&w=400&output=jpg"
+            alt="The Classic">
+        </div>
+        <div class="prod-name">The Classic — Fishers of Men</div>
+        <div class="prod-price">$19.99</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- Follow Cast Catch -->
+      <div class="prod-card reveal d1">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260326014903-1f128b5f-7aa3-6304-9e95-8255aea036da.png?v=1774489829&w=400&output=jpg"
+            alt="Follow, Cast, Catch">
+        </div>
+        <div class="prod-name">Follow, Cast, Catch</div>
+        <div class="prod-price">$25.00</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- Struggle Stand Endure -->
+      <div class="prod-card reveal d2">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260417150301-1f13a6e8-753b-62e0-934f-4efe19bff24d.png?v=1776438311&w=400&output=jpg"
+            alt="Struggle. Stand. Endure.">
+        </div>
+        <div class="prod-name">Struggle. Stand. Endure.</div>
+        <div class="prod-price">$30.00</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- He Left the 99 -->
+      <div class="prod-card reveal d3">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260417140906-1f13a66f-f235-6846-a559-3aef8476ce14.png?v=1776435347&w=400&output=jpg"
+            alt="He Left the 99, He Found Me">
+        </div>
+        <div class="prod-name">He Left the 99, He Found Me</div>
+        <div class="prod-price">$30.00</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- FOM HAT -->
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/FOM_Hat_Product_ColorVariants.jpg?v=1775439132&w=400&output=jpg"
+            alt="FOM Hat">
+        </div>
+        <div class="prod-name">FOM Hat</div>
+        <div class="prod-price">$19.95</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- FOM Trucker Hat -->
+      <div class="prod-card reveal d1">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260417011615-1f139fb0-7c32-6e5c-9055-7a1bb652d76d.png?v=1776388874&w=400&output=jpg"
+            alt="FOM Trucker Hat">
+        </div>
+        <div class="prod-name">FOM Trucker Hat</div>
+        <div class="prod-price">$22.99</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- FOM Water Bottle -->
+      <div class="prod-card reveal d2">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260417012533-1f139fc5-4224-623c-8a74-f6b0961d8820.png?v=1776389344&w=400&output=jpg"
+            alt="FOM Stainless Water Bottle">
+        </div>
+        <div class="prod-name">FOM Stainless Insulated Water Bottle</div>
+        <div class="prod-price">$25.00</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+      <!-- Build the Boat -->
+      <div class="prod-card reveal d3">
+        <div class="prod-img-wrap">
+          <img class="prod-img"
+            src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/20260409172416-1f13438e-f3c4-61c4-9b15-ce894346b610.png?v=1775755668&w=400&output=jpg"
+            alt="Build the Boat">
+        </div>
+        <div class="prod-name">Build the Boat</div>
+        <div class="prod-price">$25.00</div>
+        <button class="prod-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MISSION SECTION -->
+<section class="mission">
+  <div class="mission-img">
+    <img src="https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/045A0031.jpg?v=1774245485&w=900&output=jpg"
+      alt="Fishers of Men mission"
+      onerror="this.src='https://wsrv.nl/?url=www.fishersofmenoutdoors.net/cdn/shop/files/045A0244-Edit.jpg?v=1774245271&w=900&output=jpg'">
+  </div>
+  <div class="mission-content">
+    <div class="mission-eyebrow">Our Mission</div>
+    <h2 class="mission-title reveal">More Than Apparel.<br>It's a Purpose.</h2>
+    <blockquote class="mission-verse reveal d1">
+      "Come, follow me," Jesus said,<br>"and I will send you out to fish for people."
+    </blockquote>
+    <p class="mission-body reveal d2">
+      Inspired by Matthew 4:19, Fishers of Men Outdoors was built for those who live to fish, explore, and walk in faith. Every piece represents purpose, strength, and a life lived outdoors.
+    </p>
+    <p class="mission-body reveal d3">
+      We are a family business, and we give all glory to Jesus for making it possible.
+    </p>
+    <a href="#" class="btn-primary reveal d4" style="align-self:flex-start;">Explore Our Story</a>
+    <p class="mission-footer reveal" style="margin-top:20px;">— Fishers of Men Outdoors, Family Business Est. 2026</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="testi-header">
+    <div class="sec-eyebrow" style="justify-content:center;">Reviews</div>
+    <h2 class="sec-title reveal" style="text-align:center;">From the <em>Community</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Finally a brand that gets it — faith, fishing, and family all in one. The performance shirt is incredible quality and I wear it every weekend on the lake."</p>
+      <div class="testi-author">— Robert D., Verified Buyer</div>
+    </div>
+    <div class="testi-card reveal d1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I bought the 'He Left the 99' shirt and it starts conversations everywhere I go. Great quality, ships fast, and the message is powerful. Will be buying more."</p>
+      <div class="testi-author">— Marcus T., Verified Buyer</div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Bought the FOM hat and the tumbler for my husband for Father's Day. He hasn't put either one down. Love supporting a small family business that honors God."</p>
+      <div class="testi-author">— Sarah K., Verified Buyer</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2 class="nl-title">Join the <em>Family</em></h2>
+  <p class="nl-sub">New drops, faith-inspired stories, and exclusive offers — straight to your inbox.</p>
+  <form class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com">
+    <button type="submit" class="nl-btn">Sign Up</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Fishers of Men Outdoors</div>
+      <div class="footer-brand-tagline">Faith · Family · Fishing · Matthew 4:19</div>
+      <p class="footer-desc">Faith-inspired outdoor apparel built for those who live to fish, explore, and walk with purpose. Thank you for supporting our family business.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#">The Classics</a></li>
+        <li><a href="#">BlackSheep Label</a></li>
+        <li><a href="#">FOM Hook Series</a></li>
+        <li><a href="#">All Products</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Mission</div>
+      <ul class="footer-links">
+        <li><a href="#">Matthew 4:19</a></li>
+        <li><a href="#">Faith Apparel</a></li>
+        <li><a href="#">Family Values</a></li>
+        <li><a href="#">Give Glory to Jesus</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-verse">"Come, follow me, and I will send you out to fish for people." — Matthew 4:19</p>
+  <div class="footer-bottom">
+    <span>© 2026 Fishers of Men Outdoors · All rights reserved</span>
+    <span>Designed by <a href="https://www.webframestudio.com">Webframe Studios</a></span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  reveals.forEach(el => obs.observe(el));
+
+  // Hero instant
+  document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 160);
+  });
+
+  // ATC feedback
+  function atcFeedback(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Added';
+    btn.style.background = 'var(--pine)';
+    btn.style.color = 'var(--canvas)';
+    btn.style.borderColor = 'var(--pine)';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  }
+</script>
+</body>
+</html>
